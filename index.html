@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>E-Wallet Moza - Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="dashboard">
+
+    <!-- Header + Background -->
+    <header class="header-bg">
+        <h1>E-Wallet <span class="highlight">Moza</span></h1>
+        <div class="main-balance">
+            <p>Saldo Utama</p>
+            <span id="balance">Rp 200,000</span>
+        </div>
+    </header>
+
+    <!-- Feature Grid -->
+    <div class="feature-grid">
+        <div class="feature-card">
+            <i class="fas fa-wallet fa-2x"></i>
+            <h3>Top-Up</h3>
+            <input type="number" id="topupAmount" placeholder="Jumlah">
+            <button class="btn pink-btn" onclick="user.topUp()">Top-Up</button>
+        </div>
+
+        <div class="feature-card">
+            <i class="fas fa-paper-plane fa-2x"></i>
+            <h3>Transfer</h3>
+            <input type="text" id="receiver" placeholder="Username penerima">
+            <input type="number" id="transferAmount" placeholder="Jumlah">
+            <button class="btn pink-btn" onclick="user.transfer()">Kirim</button>
+        </div>
+
+        <div class="feature-card">
+            <i class="fas fa-qrcode fa-2x"></i>
+            <h3>QRIS</h3>
+            <input type="number" id="qrisAmount" placeholder="Jumlah">
+            <button class="btn pink-btn" onclick="user.qrisPay()">Bayar</button>
+        </div>
+
+        <div class="feature-card">
+            <i class="fas fa-chart-line fa-2x"></i>
+            <h3>Investasi</h3>
+            <input type="number" id="investAmount" placeholder="Nominal">
+            <button class="btn pink-btn" onclick="user.invest()">Investasi</button>
+            <p>Saldo Investasi: Rp <span id="investment">0</span></p>
+        </div>
+
+        <div class="feature-card">
+            <i class="fas fa-hand-holding-usd fa-2x"></i>
+            <h3>Pinjaman</h3>
+            <input type="number" id="loanAmount" placeholder="Nominal">
+            <button class="btn pink-btn" onclick="user.loan()">Ajukan</button>
+            <p>Total Pinjaman: Rp <span id="loan">0</span></p>
+        </div>
+
+        <div class="feature-card">
+            <i class="fas fa-dollar-sign fa-2x"></i>
+            <h3>Valas (USD)</h3>
+            <input type="number" id="valasAmount" placeholder="Jumlah USD">
+            <button class="btn pink-btn" onclick="user.buyValas()">Beli</button>
+            <p>Saldo USD: <span id="usdBalance">0</span></p>
+        </div>
+
+        <div class="feature-card wide-card">
+            <i class="fas fa-university fa-2x"></i>
+            <h3>Rekening Online</h3>
+            <button class="btn pink-btn" onclick="user.openAccount()">Buka Rekening</button>
+            <p id="accountStatus">Belum memiliki rekening</p>
+        </div>
+    </div>
+
+    <!-- Riwayat -->
+    <div class="history-card">
+        <h3>Riwayat Transaksi</h3>
+        <ul id="history"></ul>
+    </div>
+
+</div>
+
+<div id="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
